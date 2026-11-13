@@ -1,610 +1,1158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-      /* Style the body, set up for darkmode/light mode read from browser */
-body {  
-  --txtColor : black;
-  --Bg_color : whitesmoke;
-  --BordersX : gray;
-
-  color            : var(--txtColor);
-  background-color : var(--Bg_color);
-  }
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW Utilities Help</title>
+<style>
+/* Colors follow the browser's light/dark setting */
+:root {
+  --txt: #1d1e22;
+  --muted: #5a5d66;
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --border: #c9cbd1;
+  --accent: #1f5f8b;
+  --accent-soft: #e3eef6;
+  --warn: #8a5a00;
+  --warn-soft: #fff4dc;
+  --code-bg: #eceef2;
+}
 @media (prefers-color-scheme: dark) {
-  body {
-    --txtColor : whitesmoke;
-    --Bg_color : #1d1e22;
-    --BordersX : gray;
-    }
+  :root {
+    --txt: #ececec;
+    --muted: #a7aab3;
+    --bg: #1d1e22;
+    --card: #26282e;
+    --border: #44474f;
+    --accent: #7fb6dc;
+    --accent-soft: #23323f;
+    --warn: #f0c060;
+    --warn-soft: #3a3020;
+    --code-bg: #30333a;
   }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--txt);
+  background: var(--bg);
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header h1 { margin: 8px 0 2px; font-size: 26px; }
+header p { margin: 0 0 12px; color: var(--muted); }
 
-/* Style the tab */
-.tab {
-  overflow: hidden;
+/* Tabs */
+.tab { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--border); }
+.tab button {
+  flex: 1 1 140px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  margin-right: -1px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.tab button:hover { background: var(--accent-soft); }
+.tab button.active { background: var(--card); color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+
+.toolbar { display: flex; gap: 12px; align-items: center; margin: 14px 0 6px; flex-wrap: wrap; }
+.toolbar input {
+  flex: 1 1 260px;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.toolbar .count { color: var(--muted); font-size: 14px; }
+
+/* Command index */
+.index { columns: 3 220px; column-gap: 24px; list-style: none; padding: 0; margin: 10px 0 20px; }
+.index li { break-inside: avoid; padding: 2px 0; }
+.index a { color: var(--txt); text-decoration: none; font-weight: bold; }
+.index a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Cards */
+.panel { display: none; }
+.panel.active { display: block; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 20px 14px;
+  margin: 0 0 18px;
+}
+.card h2 { margin: 14px 0 4px; font-size: 21px; }
+.card h3 { margin: 14px 0 4px; font-size: 17px; color: var(--accent); }
+.card h4 { margin: 10px 0 2px; font-size: 16px; }
+.card p { margin: 6px 0; }
+.card a, .card a:visited { color: var(--accent); font-weight: bold; text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+.card ul, .card ol { margin: 4px 0 8px; padding-left: 24px; }
+.card li { margin: 2px 0; }
+.tip { color: var(--muted); font-style: italic; margin: 0 0 6px; }
+.envs { margin: 2px 0 6px; }
+.env {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 1px 8px;
+  margin-right: 4px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.where { font-size: 14px; color: var(--muted); }
+.note, .warn {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 12px;
+  margin: 10px 0;
+  border-radius: 0 4px 4px 0;
+}
+.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.warn strong:first-child, .note strong:first-child { display: inline-block; margin-right: 4px; }
+code, kbd {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  background: var(--code-bg);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+kbd { border: 1px solid var(--border); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+th, td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); }
+/* Floating back-to-top button, shown on every tab once the page is scrolled */
+.top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--accent);
   border: none;
-  color: var(--txtColor);
-  background-color: var(--Bg_color);
+  border-radius: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s, visibility .2s;
 }
-
-/* Style the buttons inside the tab */
-      .tab button {
-          color: inherit;
-          background-color: inherit;
-          float: left;
-          border: 1px solid var(--BordersX);
-          outline: none;
-          cursor: pointer;
-          width: 33.333%;
-          padding: 14px 16px;
-          transition: 0.3s;
-          font-size: 17px;
-          font-weight: bold;
-      }
-
-/* Change background color of buttons on hover */
-.tab button:hover {
-  background-color: var(--Bg_color);
+.top.show { opacity: 1; visibility: visible; }
+.top:hover { filter: brightness(1.1); }
+@media (prefers-color-scheme: dark) { .top { color: #1d1e22; } }
+.wrap { padding-bottom: 70px; }
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .card { padding: 4px 14px 12px; }
+  table { font-size: 14px; }
 }
-
-/* Create an active/current tablink class */
-.tab button.active {
-  background-color: var(--Bg_color);
-}
-
-/* Style the tab content */
-.tabcontent {
-  display: none;
-  padding: 6px 16px;
-  border: 1px solid var(--BordersX);
-  border-top: none;
-}
-
-      .local-listings {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min-content, 200px));
-      }
-
-      /* Style the "un"sorted list [allows columns and rows] */
-      ul {
-          list-style-type: none;
-          counter-reset: section;
-          -moz-column-count: 3;
-          -moz-column-gap: 20px;
-          -webkit-column-count: 3;
-          -webkit-column-gap: 20px;
-          column-count: 3;
-          column-gap: 20px;
-      }
-      /* Style the list */
-          ul li {
-              padding-left: 30px;
-              position: relative;
-          }
-      /* Style the list item prefix [if any] */
-ul li:before {
-    margin: 0 0 0 -34px;
-    text-align: right;
-    width: 2em;
-    display: inline-block;
-    position: absolute;
-    height: 100%;
-}
-
-      /* unvisited link */
-      a:link {
-          color: var(--txtColor);
-          text-decoration: none;
-          font-weight: bold;
-      }
-
-      /* visited link */
-      a:visited {
-          color: var(--txtColor);
-          text-decoration: none;
-          font-weight: bold;
-      }
-
-      /* mouse over link */
-      a:hover {
-          color: var(--txtColor);
-          text-decoration: none;
-          font-weight: bold;
-      }
-
-      /* selected link */
-      a:active {
-          color: var(--txtColor);
-          text-decoration: none;
-          font-weight: bold;
-      } 
-/*
-    For HTML below:
-      &ensp; <!-- Two spaces gap -->
-      &emsp; <!-- Four spaces gap -->
-*/
 </style>
 </head>
 <body>
-    <span id="upper"></span>
-    <h2>Environments</h2>
-    <p>Click on an environment inside the tabbed menu to see available utilities:</p>
+<div class="wrap" id="upper">
 
-    <div class="tab">
-        <button class="tablinks" onclick="openEnvironmentType(event, 'Part Evironment')">Part Evironment</button>
-        <button class="tablinks" onclick="openEnvironmentType(event, 'Assembly Evironment')">Assembly Evironment</button>
-        <button class="tablinks" onclick="openEnvironmentType(event, 'Drawing Evironment')">Drawing Evironment</button>
-    </div>
+<header>
+  <h1>GW Utilities: Help and How-To</h1>
+  <p>Reference for the GWiLogicUtilities Inventor add-in (version 2.1.0.0). Choose a tab for an environment, or search every command below.</p>
+</header>
 
-    <div id="Part Evironment" class="tabcontent">
-        <h3>Part Evironment Utilities</h3>
+<div class="tab" role="tablist">
+  <button class="tablinks active" data-tab="start">Getting Started</button>
+  <button class="tablinks" data-tab="part">Part Environment</button>
+  <button class="tablinks" data-tab="assembly">Assembly Environment</button>
+  <button class="tablinks" data-tab="drawing">Drawing Environment</button>
+</div>
 
-        <ul class="local-listings inline-block text-center w-full mb-6">
-            <li>
-                <a href="#p-item1">
-                    <span class="title">RouterCIM Helper</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item2">
-                    <span class="title">Part Descriptions</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item3">
-                    <span class="title">Dimension Info</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item4">
-                    <span class="title">Cabinet Openings</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item5">
-                    <span class="title">HAU Exporter</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item6">
-                    <span class="title">Derived Part Match</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item7">
-                    <span class="title">Rename Bodies</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item8">
-                    <span class="title">Round Dimensions</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item9">
-                    <span class="title">Normalize Planes</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item10">
-                    <span class="title">Play Turntable</span>
-                </a>
-            </li>
-            <li>
-                <a href="#p-item11">
-                    <span class="title">Part Label Geo</span>
-                </a>
-            </li>
+<!-- =========================================================== -->
+<!-- GETTING STARTED                                              -->
+<!-- =========================================================== -->
+<div id="start" class="panel active">
+
+  <div class="card">
+    <h2>Where the commands are</h2>
+    <p>Every command sits in a ribbon panel named <strong>GW Utilities</strong>. Less-used commands are in the panel's slide-out (the arrow under the panel name).</p>
+    <table>
+      <tr><th>Environment</th><th>Ribbon tab</th><th>Commands</th></tr>
+      <tr><td>Part</td><td>Model</td><td>RouterCIM Helper, Part Descriptions, HAU Exporter, Round Dimensions, Rename Bodies, Better Make Components. Slide-out: Derived Part Match, Normalize Planes, Play Turntable, Part Label Geo</td></tr>
+      <tr><td>Part</td><td>Sketch</td><td>Cabinet Openings, Dimension Info</td></tr>
+      <tr><td>Assembly</td><td>Assemble</td><td>RouterCIM Helper, Part Descriptions, Auto Constrain, Part Labels / Part Label Geo (drop-down), Add Cabinets / Plinths / Struts (drop-down), Multi-Parameter. Slide-out: Replace With Derived, Link ModelStates, Play Turntable, Validate iLogic, Inspect iLogic, Find Component, Bundler Launcher</td></tr>
+      <tr><td>Assembly</td><td>Sketch</td><td>Dimension Info</td></tr>
+      <tr><td>Assembly</td><td>Right-click menu</td><td>Set Part(s) Material, Rebuild Component(s), Make Bodies Transparent (shown only for a matching selection)</td></tr>
+      <tr><td>Drawing</td><td>Place Views</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Automated Views, Link Section Views, Add / Update Part Labels (drop-down). Slide-out: Align Views, Update Model Reference, Toggle Sheet Prints</td></tr>
+      <tr><td>Drawing</td><td>Annotate</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Inspection Dimensions, Add / Update Part Labels, Create / Update Solid Leaders. Slide-out: HAU Cutlist Format, Update Static Symbols, Match Info, Create Symbol, Innergy Hardware Lookup</td></tr>
+      <tr><td>Drawing</td><td>Right-click a view</td><td>Rebuild Model</td></tr>
+      <tr><td>All / no document</td><td>Add-Ins (Tools with no document open)</td><td>About, Utility Details (this page)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How the prompts work</h2>
+    <ul>
+      <li><strong>One form per command:</strong> related questions appear together in one window, and fields appear only when they apply</li>
+      <li><strong>Enter</strong> clicks the first button; <strong>Esc</strong>, the window's X, or the last button cancels</li>
+      <li><strong>Values are checked before the form closes:</strong> a problem shows in red on the form</li>
+      <li><strong>Forms remember your last answers</strong> for the rest of the Inventor session</li>
+      <li><strong>Picking in the model:</strong> the prompt text appears at the cursor and in the status bar; press <kbd>Esc</kbd> to finish or end a pick loop</li>
+      <li><strong>Undo:</strong> most commands run as a single named undo step, so one Undo reverses the whole command</li>
+    </ul>
+    <h3>Progress windows and Stop</h3>
+    <p>Issue Drawing and Part Descriptions show a progress window with a <strong>Stop</strong> button. Stop asks for confirmation, then ends the command at its next checkpoint. <kbd>Esc</kbd> does not stop these commands, because Inventor uses Esc to cancel its own operations.</p>
+    <h3>The iLogic log</h3>
+    <p>Many commands write their results and skipped items to the <strong>iLogic Log</strong> window, which opens automatically. When a command appears to do nothing, check the log first. RouterCIM Helper and Cabinet Openings open their error list in Notepad.</p>
+  </div>
+
+  <div class="card">
+    <h2>About and Debug Mode</h2>
+    <p><strong>About</strong> shows the add-in and Inventor versions and offers Debug Mode.</p>
+    <ul>
+      <li><strong>Yes</strong> turns Debug Mode on</li>
+      <li><strong>No or Cancel</strong> turns Debug Mode off, even when it was on</li>
+    </ul>
+    <p>Debug Mode lasts for the current Inventor session and writes extra detail to the add-in log at <code>%TEMP%\GW_Utilities_Logs\</code>. Turn it on before reproducing a problem you plan to report.</p>
+    <p><strong>Utility Details</strong> opens this page online. When the site is unreachable, it opens the copy installed with the add-in, which may be older.</p>
+  </div>
+
+  <div class="card">
+    <h2>Common workflows</h2>
+
+    <h3>Build a face-frame cabinet run</h3>
+    <ol>
+      <li>In the face frame part, open a 2D sketch and run <a href="#cmd-cabinet-openings">Cabinet Openings</a> to create the <code>CB_##_W</code> / <code>CB_##_H</code> opening rectangles; constrain them to the frame</li>
+      <li>Model a work surface for each opening, named <code>CAB-01</code>, <code>CAB-02</code>, and so on</li>
+      <li>In the assembly, run <a href="#cmd-add-cabinets">Add Cabinets</a> and choose Base, Upper or Tall for each opening</li>
+      <li>Run <a href="#cmd-add-plinths">Add Plinths</a> and <a href="#cmd-add-struts">Add Struts</a> as needed</li>
+      <li>Use <a href="#cmd-auto-constrain">Auto Constrain</a> for shelves, toes, drawers and rollouts</li>
+      <li>Run <a href="#cmd-part-labels">Part Labels</a>; it also places label geometry and checks iLogic coverage</li>
+    </ol>
+
+    <h3>Label parts on a drawing</h3>
+    <ol>
+      <li>In the assembly, run <a href="#cmd-part-labels">Part Labels</a> (this also runs <a href="#cmd-part-label-geo">Part Label Geo</a>)</li>
+      <li>In the drawing, run <a href="#cmd-add-part-labels">Add Part Labels</a> and pick each view</li>
+      <li>After model changes, run <a href="#cmd-update-part-labels">Update Part Labels</a>; dashed labels have lost their attachment and need to be reattached or removed</li>
+    </ol>
+
+    <h3>Issue a drawing</h3>
+    <ol>
+      <li>Run <a href="#cmd-toggle-sheet-prints">Toggle Sheet Prints</a> and check any sheet that should stay out of the PDF</li>
+      <li>Confirm the drawing's <code>3D_Viewer_Link</code> iProperty is current</li>
+      <li>Run <a href="#cmd-issue-drawing">Issue Drawing</a>; it updates the drawing, exports the PDF and saves</li>
+    </ol>
+
+    <h3>Prepare parts for RouterCIM</h3>
+    <ol>
+      <li>Name every solid body with <a href="#cmd-rename-bodies">Rename Bodies</a> (bodies left as <code>Solid1</code> fail the check)</li>
+      <li>Place the Grain Direction and Edgeband iFeatures</li>
+      <li>Run <a href="#cmd-routercim">RouterCIM Helper</a> in the part or assembly and resolve every item in the Notepad report</li>
+      <li>In the drawing, run RouterCIM Helper on section views to add edgeband notes</li>
+    </ol>
+
+    <h3>Send a beaded face frame to the shop</h3>
+    <ol>
+      <li>Run <a href="#cmd-hau-exporter">HAU Exporter</a> in the saved face frame part</li>
+      <li>Insert the generated <code>~Cut_List__&lt;part&gt;.csv</code> as a custom table on a drawing sheet</li>
+      <li>Run <a href="#cmd-hau-cutlist">HAU Cutlist Format</a> to style and sort it</li>
+    </ol>
+
+    <h3>Bundle an assembly for shipping</h3>
+    <ol>
+      <li>Run <a href="#cmd-part-labels">Part Labels</a> on the base assembly so bundles are named correctly</li>
+      <li>Open the <a href="#cmd-bundler">Bundler Launcher</a> and create bundles following the Shipment Item Guidelines</li>
+      <li>Close the panel when finished, then check the bundle files in to Vault</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Part ID reference</h2>
+    <p>Several commands read a part's type from the custom iProperty <strong>Part ID</strong>, or from the start of the Part Number (text before the first hyphen) when Part ID is blank.</p>
+    <p><strong>Current IDs:</strong> CAB, PLN, PAN, DOR, DWA, DWB, DWF, ZZZ, FFR, TRM, HDW, SHA, SHF, CTP, APP, PIL, CAS, PAJ, JMB, COL, ROA, ROL, CAP, ARG, UCP, TOE, BUP, PKT, WIN, BXB, STR, BLK, INS, RET, LEG, SAW</p>
+    <p><strong>Legacy IDs:</strong> CB, PL, PA, PI, PJ, AP, DO, PO, DR, DA, DF, FF, TR, HW, SH, CT, IN, ZZ, CAS, BU</p>
+  </div>
+</div>
+
+<!-- =========================================================== -->
+<!-- COMMAND PANELS (part / assembly / drawing share these cards) -->
+<!-- =========================================================== -->
+<div id="commands" class="panel">
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search commands, e.g. labels, PDF, iLogic" aria-label="Search commands">
+    <span class="count" id="count"></span>
+  </div>
+  <ul class="index" id="index"></ul>
+
+  <!-- ===================== SHARED ===================== -->
+
+  <section class="card cmd" id="cmd-routercim" data-env="part assembly drawing">
+    <h2>RouterCIM Helper</h2>
+    <p class="tip">Checks parts for RouterCIM readiness; in drawings, adds edgebanding notes.</p>
+    <p class="where">Part: Model tab · Assembly: Assemble tab · Drawing: Place Views and Annotate tabs</p>
+
+    <h3>Before you start</h3>
+    <ul>
+      <li>The <code>Router-CIM</code> folder must exist under your Inventor iFeature root (normally <code>C:\Master Library\Inventor\iFeatures\Router-CIM\</code>) and contain <code>GrainDirection.ide</code> and <code>Edgeband1.ide</code></li>
+      <li>Grain Direction and Edgeband iFeatures must be cut exactly 0.01 in deep</li>
+      <li>Every solid body needs a real name; default names such as <code>Solid12</code> fail</li>
+    </ul>
+
+    <h3>In a part</h3>
+    <ol>
+      <li>Click <strong>RouterCIM Helper</strong>; no options are asked</li>
+      <li>Every solid body is checked, and grain-direction edges and edgeband leader notes are created or refreshed</li>
+      <li>"No Errors Found" means the part is ready; otherwise a report opens in Notepad listing each body and its problem</li>
+    </ol>
+    <h4>What the check reports</h4>
+    <ul>
+      <li>Body not renamed, multiple face shells, or no volume</li>
+      <li>Volume of 5.5 in³ or less (RouterCIM ignores it)</li>
+      <li>Hidden body (may shift data and labels)</li>
+      <li>Grain Direction arrow missing, duplicated, or at the wrong depth</li>
+      <li>Edgeband symbol at the wrong depth</li>
+      <li>Appearance overridden on the body</li>
+      <li>Possible intersecting features (check manually; bodies named <code>back…</code> are exempt)</li>
+      <li>VDIV bodies missing their top indicator holes</li>
+    </ul>
+    <p>The command names each grain edge <code>GrainDirection_&lt;Body&gt;</code> and adds a 3D leader note on each edgebanded face that reads the part's <strong>Edgeband Material</strong> iProperty. All changes undo as one step.</p>
+
+    <h3>In an assembly</h3>
+    <ul>
+      <li><strong>With parts selected:</strong> checks only those parts</li>
+      <li><strong>With nothing selected:</strong> asks whether to check every component; <strong>No</strong> checks only cabinet boxes (Part ID CAB or CB)</li>
+    </ul>
+
+    <h3>In a drawing (edgeband notes)</h3>
+    <ol>
+      <li>Run the part or assembly check first, so the edgeband leader notes exist in the models</li>
+      <li>Click <strong>RouterCIM Helper</strong> and pick a view at <em>Select a view</em>; use a section view or a view showing hatch regions</li>
+      <li>Each edgebanded edge gets a sheet leader note and a heavier line weight; existing notes are refreshed, not duplicated</li>
+      <li>Pick the next view, or press <kbd>Esc</kbd> to finish</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Notes read "TBD" until the part's <code>Edgeband Material</code> iProperty is set. The command adds that iProperty and <code>Edgeband Material Typical Options</code> to the part when they are missing.</div>
+    <div class="warn"><strong>Watch out:</strong> For VDIV bodies, a <code>Top_Indicator_Dia</code> parameter is reset to 0.125001 in automatically.</div>
+  </section>
+
+  <section class="card cmd" id="cmd-part-descriptions" data-env="part assembly drawing">
+    <h2>Part Descriptions</h2>
+    <p class="tip">Creates, edits, shows or copies the Part Description iProperty.</p>
+    <p class="where">Part: Model tab · Assembly: Assemble tab · Drawing: Place Views and Annotate tabs</p>
+
+    <p>The description lists <strong>cut sizes</strong> for standard bodies (Length x Width x Thickness, to 1/32", with duplicates combined, such as <code>(2) @ 23-1/2" x 11-1/4" x 3/4"</code>) and <strong>trim runs</strong> for swept bodies (running length in feet and the longest piece). The result is stored in the custom iProperty <code>Part Description</code>.</p>
+
+    <h3>In a part</h3>
+    <ol>
+      <li>Click <strong>Part Descriptions</strong></li>
+      <li>Choose <strong>Tally trim runs</strong>: <em>Precise</em> (1 in allowance per cut end) or <em>Rough</em> (8 in per end, for moulder runs)</li>
+      <li>Optional: check <strong>Create a custom Part Description</strong> to edit the generated text in Notepad before it is saved</li>
+      <li>Optional: check <strong>Build surface bodies for the bounding boxes</strong> to add a box body around each standard body</li>
+      <li>Click <strong>Run Descriptions</strong>; a progress window shows each body and offers Stop</li>
+    </ol>
+    <p>To change the text by hand, click <strong>Edit Existing Description</strong> instead. The text opens in Notepad; save, close, then click OK.</p>
+    <div class="note"><strong>Overrides:</strong> A custom or hand-edited description sets <code>Override Part Description</code> to True, and later runs skip that part. In a part, the form shows a checkbox to reset the override and run again. In an assembly, overridden parts are always skipped.</div>
+
+    <h3>In an assembly</h3>
+    <ul>
+      <li><strong>Parts selected:</strong> click <strong>Describe Selected Parts</strong></li>
+      <li><strong>Nothing selected:</strong> choose one of three actions:
+        <ul>
+          <li><strong>Pick Parts to Describe:</strong> pick parts one at a time</li>
+          <li><strong>Show a Description:</strong> pick a part to view its description in Notepad</li>
+          <li><strong>Copy a Description:</strong> pick the part to copy <em>to</em> first, then the part to copy <em>from</em>; the target is marked as overridden</li>
         </ul>
+      </li>
+    </ul>
+    <p>Stopping keeps the new descriptions for parts already finished; the part in progress and the rest are unchanged.</p>
 
-        <p></p>
-        <h4 id="p-item1">RouterCIM Helper</h4>
-        <p>&emsp;- Tool Tip: "Helps to process and check RouterCIM features for compatability. [In Drawing is used to automate edgebanding notes.]"</p>
-        <p>&emsp;- This utility is accessable from Parts, Assemblies, and Drawings.  It performs different actions depending on which environment you are accessing it from.  </p>
+    <h3>In a drawing</h3>
+    <ol>
+      <li>Select part views first, or click the button and pick a view at <em>Select a View to Add Part Description</em></li>
+      <li>The <strong>Part Description</strong> sketched symbol is placed at the right side of the view; without that symbol, a plain note is placed</li>
+      <li>Answer <strong>Yes</strong> to the repeat prompt for another view</li>
+    </ol>
+    <div class="warn"><strong>Watch out:</strong> Drawing views of assemblies are not supported yet. Hidden bodies and surface bodies are left out of the description.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item2">Part Descriptions</h4>
-        <p>&emsp;- Tool Tip: "Create or Retrieve Part Descriptions. [In Parts, hold control to create bounding box solids | In Parts, hold Alt to only edit the part description iProperty]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-dimension-info" data-env="part assembly">
+    <h2>Dimension Info</h2>
+    <p class="tip">Shows which sketch geometry a dimension is attached to.</p>
+    <p class="where">Part and Assembly: Sketch tab</p>
+    <ol>
+      <li>Open a sketch and click <strong>Dimension Info</strong></li>
+      <li>Pick a dimension at <em>Select a sketch dimension</em></li>
+      <li>The geometry that defines it highlights in light red, and a message shows the dimension type, parameter name (for example <code>d12</code>), whether it is driven, and the sketch name</li>
+      <li>Click <strong>Yes</strong> to check another dimension or <strong>No</strong> to finish</li>
+    </ol>
+    <p>This command only reads the sketch; it changes nothing.</p>
+  </section>
 
-        <p></p>
-        <h4 id="p-item3">Dimension Info</h4>
-        <p>&emsp;- Tool Tip: "Displays the geometry a dimension is associated with."</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-part-label-geo" data-env="part assembly">
+    <h2>Part Label Geo</h2>
+    <p class="tip">Creates the work point that drawing part labels attach to.</p>
+    <p class="where">Part: Model tab slide-out · Assembly: Assemble tab, Part Labels drop-down</p>
+    <p>Creates or moves a hidden, fixed work point named <code>Part_Label_0</code> in each part. <a href="#cmd-add-part-labels">Add Part Labels</a> needs this point.</p>
+    <h3>How to use it</h3>
+    <ul>
+      <li><strong>In a part:</strong> click the button; the point is placed for that part</li>
+      <li><strong>In an assembly, two or more parts selected:</strong> only those parts are processed, regardless of Part ID</li>
+      <li><strong>In an assembly, zero or one item selected:</strong> every part with a valid Part ID is processed</li>
+      <li><strong>Hold <kbd>Shift</kbd> while clicking:</strong> process every part, including parts without a valid Part ID</li>
+    </ul>
+    <h3>Where the point goes</h3>
+    <ul>
+      <li>At a work point named <code>PL_OVERRIDE</code>, when the part has one; use this to place a label exactly</li>
+      <li>Otherwise at the center of mass, pulled toward the bodies when the center of mass sits outside them (for example, an L-shaped part)</li>
+    </ul>
+    <div class="warn"><strong>Watch out:</strong> Selecting a single part in an assembly does not limit the run; select at least two.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item4">Cabinet Openings</h4>
-        <p>&emsp;- Tool Tip: "Creates construction lines defining cabinet openings"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-turntable" data-env="part assembly">
+    <h2>Play Turntable</h2>
+    <p class="tip">Spins the camera one full turn around an axis.</p>
+    <p class="where">Part: Model tab slide-out · Assembly: Assemble tab slide-out</p>
+    <ol>
+      <li>Click <strong>Play Turntable</strong> and pick a work axis at <em>Select Turntable Axis</em></li>
+      <li>Enter a rotation speed (default 3; higher is faster) and click <strong>Play</strong></li>
+      <li>The camera makes one 360° turn with the axis pointing up</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Actual speed depends on graphics performance, and the spin runs to completion once started.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item5">HAU Exporter</h4>
-        <p>&emsp;- Tool Tip: "Processes Face Frame parts to prep for the shop"</p>
-        <p>&emsp;- More Details to come</p>
+  <!-- ===================== PART ===================== -->
 
-        <p></p>
-        <h4 id="p-item6">Derived Part Match</h4>
-        <p>&emsp;- Tool Tip: "Copies Solid and Surface names from Derived part parents"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-cabinet-openings" data-env="part">
+    <h2>Cabinet Openings</h2>
+    <p class="tip">Creates construction rectangles that define face frame cabinet openings.</p>
+    <p class="where">Part: Sketch tab (an active 2D sketch is required)</p>
+    <ol>
+      <li>Open the face frame sketch for edit and click <strong>Cabinet Openings</strong></li>
+      <li>Enter <strong>Cabinet boxes needed</strong> (1–100) and <strong>Starting cabinet number</strong></li>
+      <li>Click <strong>Create Openings</strong></li>
+      <li>Rectangles of construction lines appear to the left of and below the sketch origin; move and constrain each one to its opening</li>
+    </ol>
+    <p>Each rectangle's width and height dimensions are named <code>CB_##_W</code> and <code>CB_##_H</code> (for example <code>CB_01_W</code>). <a href="#cmd-add-cabinets">Add Cabinets</a> uses these parameters to size each cabinet.</p>
+    <div class="warn"><strong>Watch out:</strong> If any <code>CB_##</code> name is already in use, nothing is created and the conflict opens in Notepad. Set a starting number past the existing openings.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item7">Rename Bodies</h4>
-        <p>&emsp;- Tool Tip: "Rename All or Select group of Solids"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-hau-exporter" data-env="part">
+    <h2>HAU Exporter</h2>
+    <p class="tip">Writes machine files and a cut list for beaded face frame stiles and rails.</p>
+    <p class="where">Part: Model tab</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>Save the part; output goes next to it</li>
+      <li>Model the finished (front) face on the XZ plane at Z = 0; pieces taller in Y are stiles, wider in X are rails</li>
+      <li>Bodies that are hidden or named <code>TEMP…</code> are skipped</li>
+      <li>Optional: a sketch named <code>HAU_EXPORT_HERE</code> moves End of Part to that point for the run</li>
+      <li>Optional: to export several frames from one part, create design view representations named <code>FRAME_A</code>, <code>FRAME_B</code>, and so on</li>
+    </ul>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Click <strong>HAU Exporter</strong></li>
+      <li>Answer <strong>Batch frames from View Representations?</strong>: Yes processes each FRAME view; No processes all visible bodies</li>
+      <li>If a piece shows no bead geometry, it is highlighted and the <strong>Square Edge Check</strong> form asks whether it is square edge (this piece or the whole frame) or beaded, with a bead size</li>
+      <li>A warning appears for any notch too short for the 1/2 in knife; that notch is skipped</li>
+      <li>The run is finished when the view returns to the iso view</li>
+    </ol>
+    <h3>Results</h3>
+    <ul>
+      <li><code>HAU_Files_&lt;part&gt;\&lt;piece&gt;__&lt;part&gt;.hau</code>: one file per beaded piece</li>
+      <li><code>HAU_Files_&lt;part&gt;\~Cut_List__&lt;part&gt;.csv</code>: cut list with rough sizes (width + 3/8 in, length + 4 in) and bead type (SB single, DB double, S4S square edge)</li>
+      <li>Bodies are renamed <code>STILE_01</code>, <code>RAIL_01</code>, and so on (prefixed with the frame letter when batching)</li>
+    </ul>
+    <div class="warn"><strong>Watch out:</strong> Existing files are overwritten without a prompt. For island frames with two finished faces, answer Yes to the island prompt; No ends the run.</div>
+    <p class="where">Hold <kbd>Ctrl</kbd> while clicking to write detailed diagnostic output to the iLogic log.</p>
+  </section>
 
-        <p></p>
-        <h4 id="p-item8">Round Dimensions</h4>
-        <p>&emsp;- Tool Tip: "Creates Rounded User Parameter for any Parameter with prefix: "ROUGH_" "</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-round-dimensions" data-env="part">
+    <h2>Round Dimensions</h2>
+    <p class="tip">Creates a rounded copy of every parameter named ROUGH_…</p>
+    <p class="where">Part: Model tab</p>
+    <ol>
+      <li>Rename each parameter to round as <code>ROUGH_&lt;Name&gt;</code> (typically a driven reference dimension); <code>&lt;Name&gt;</code> must not start with a number</li>
+      <li>Click <strong>Round Dimensions</strong>; no prompts appear</li>
+      <li>A user parameter <code>&lt;Name&gt;</code> is created for each, rounded to the nearest 1/64 in (lengths) or 0.1° (angles)</li>
+    </ol>
+    <p>Precision is set by the user parameters <code>TOL</code> and <code>TOL_ANGLE</code>, which are created on the first run. Edit them to change the rounding.</p>
+    <div class="note"><strong>Note:</strong> Existing rounded parameters are never overwritten. Running again only adds missing ones.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item9">Normalize Planes</h4>
-        <p>&emsp;- Tool Tip: "Align All parallel Workplane Axes to the orgin planes"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-rename-bodies" data-env="part">
+    <h2>Rename Bodies</h2>
+    <p class="tip">Renames all solid bodies, or a selected group, with a common prefix.</p>
+    <p class="where">Part: Model tab</p>
+    <ol>
+      <li>Optional: select the solid bodies to rename; with nothing selected, every solid body is renamed</li>
+      <li>Click <strong>Rename Bodies</strong>, enter the prefix, and click <strong>Rename</strong></li>
+      <li>Bodies become <code>&lt;prefix&gt;1</code>, <code>&lt;prefix&gt;2</code>, and so on; numbers already used are skipped</li>
+    </ol>
+    <p>Characters not allowed in body names (<code>&lt; &gt; * : \ | / "</code>) are removed. The change undoes in one step.</p>
+  </section>
 
-        <p></p>
-        <h4 id="p-item10">Play Turntable</h4>
-        <p>&emsp;- Tool Tip: "Spins Camera around an axis like a turntable"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-better-make-components" data-env="part">
+    <h2>Better Make Components</h2>
+    <p class="tip">Like Make Components, with naming that keeps files unique in Vault.</p>
+    <p class="where">Part: Model tab</p>
+    <ol>
+      <li>Click <strong>Better Make Components</strong></li>
+      <li>Choose <strong>All Solids</strong>, <strong>All Visible Solids</strong>, or <strong>User Picks Each Solid</strong> (pick each body, then press <kbd>Esc</kbd>)</li>
+      <li>Click <strong>Make Components</strong></li>
+    </ol>
+    <h3>Results</h3>
+    <ul>
+      <li>A folder next to the part: <code>&lt;part name&gt;_Components</code></li>
+      <li>One part per body, named <code>&lt;Body&gt;-&lt;Parent&gt;.ipt</code>, derived from the parent and described as "&lt;Body&gt; from: &lt;Parent&gt;"</li>
+      <li><a href="#cmd-derived-part-match">Derived Part Match</a> runs on each new part to copy names, material and label iProperties</li>
+      <li>An assembly <code>MadeComponents-&lt;Parent&gt;.iam</code> holding all new parts opens</li>
+    </ul>
+    <div class="warn"><strong>Watch out:</strong> Surface bodies and bodies with no volume are rejected. If the command fails part way, restart Inventor to restore iLogic event rules.</div>
+  </section>
 
-        <p></p>
-        <h4 id="p-item11">Part Label Geo</h4>
-        <p>&emsp;- Tool Tip: "Creates Part Label Geometry [Hold shift to add label geometry to all parts]"</p>
-        <p>&emsp;- More Details to come</p>
-    </div>
+  <section class="card cmd" id="cmd-derived-part-match" data-env="part">
+    <h2>Derived Part Match</h2>
+    <p class="tip">Copies body names, material and label iProperties from the derived parent.</p>
+    <p class="where">Part: Model tab slide-out (also runs automatically from Better Make Components and Replace With Derived)</p>
+    <ol>
+      <li>Open the derived part and click <strong>Derived Part Match</strong></li>
+      <li>Solid and surface bodies are renamed to match the parent's body names; the material is set to the parent's material</li>
+      <li>The Part Number and label iProperties (Part ID, SD Number, Sequence Number, Line 1, Line 2, Part Label and the override flags) are copied from the parent</li>
+      <li>If more than one part is derived in, choose the parent to copy from</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> A message appears when the parent's material is missing from the library; details are in the iLogic log.</div>
+  </section>
 
-    <div id="Assembly Evironment" class="tabcontent">
-        <h3>Assembly Evironment Utilities</h3>
+  <section class="card cmd" id="cmd-normalize-planes" data-env="part">
+    <h2>Normalize Planes</h2>
+    <p class="tip">Points every parallel work plane the same way as its origin plane.</p>
+    <p class="where">Part: Model tab slide-out</p>
+    <p>Click the button; no prompts appear. Every user work plane parallel to an origin plane whose normal points the opposite way is flipped to face Right (YZ), Top (XZ) or Front (XY). Angled planes are unchanged.</p>
+    <div class="note"><strong>Note:</strong> The cabinet plane <code>Rear_Face_of_Back</code> is intentionally never flipped.</div>
+  </section>
 
-        <ul class="local-listings inline-block text-center w-full mb-6">
-            <li>
-                <a href="#a-item1">
-                    <span class="title">RouterCIM Helper</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item2">
-                    <span class="title">Part Descriptions</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item3">
-                    <span class="title">Dimension Info</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item4">
-                    <span class="title">Auto Constrain</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item5">
-                    <span class="title">Multi-Parameter</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item6">
-                    <span class="title">Part Labels</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item7">
-                    <span class="title">Part Label Geo</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item8">
-                    <span class="title">Add Cabinets</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item9">
-                    <span class="title">Add Plinths</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item10">
-                    <span class="title">Add Struts</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item11">
-                    <span class="title">Replace With Derived</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item12">
-                    <span class="title">Link ModelStates</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item13">
-                    <span class="title">Play Turntable</span>
-                </a>
-            </li>
-            <li>
-                <a href="#a-item14">
-                    <span class="title">Validate iLogic</span>
-                </a>
-            </li>
+  <!-- ===================== ASSEMBLY ===================== -->
+
+  <section class="card cmd" id="cmd-part-labels" data-env="assembly">
+    <h2>Part Labels</h2>
+    <p class="tip">Sets the standard part label iProperties for components from their file names.</p>
+    <p class="where">Assembly: Assemble tab, Part Labels drop-down</p>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Optional: select components to limit the run; with nothing selected, every part and sub-assembly is processed</li>
+      <li>Click <strong>Part Labels</strong></li>
+      <li>For any file whose part type is not recognized, choose the suggested Part Number, keep the current one, or enter a custom one</li>
+      <li>When it succeeds, <a href="#cmd-part-label-geo">Part Label Geo</a> and <a href="#cmd-validate-ilogic">Validate iLogic</a> run automatically</li>
+    </ol>
+    <h3>File naming it expects</h3>
+    <p>The first 10 characters of the file name (the job prefix) are removed, and the rest becomes the Part Number. Characters 8–9 are the SD Number; the text after <code>-&lt;SD&gt;-</code> is the Sequence Number; the leading letters are the Part ID. File names shorter than 13 characters are skipped.</p>
+    <h3>iProperties it writes</h3>
+    <table>
+      <tr><th>Custom iProperty</th><th>Value</th></tr>
+      <tr><td>Part ID</td><td>From the name</td></tr>
+      <tr><td>SD Number</td><td>From the name</td></tr>
+      <tr><td>Sequence Number</td><td>From the name</td></tr>
+      <tr><td>Line 1</td><td><code>=&lt;Part ID&gt;</code></td></tr>
+      <tr><td>Line 2</td><td><code>=&lt;SD Number&gt;-&lt;Sequence Number&gt;</code></td></tr>
+      <tr><td>Part Label</td><td><code>=&lt;Line 1&gt;-&lt;Line 2&gt;</code></td></tr>
+      <tr><td>Override Sequence / Override Line 2</td><td>False (created if missing)</td></tr>
+      <tr><td>_Material (parts)</td><td><code>=&lt;Material&gt;</code></td></tr>
+    </table>
+    <h3>Modifier keys (hold while clicking)</h3>
+    <ul>
+      <li><kbd>Ctrl</kbd>: respect the <code>Override Sequence</code> and <code>Override Line 2</code> flags; without Ctrl those values are overwritten</li>
+      <li><kbd>Shift</kbd>: enter a custom Part ID that is accepted for this run</li>
+      <li><kbd>Alt</kbd>: write extra detail to the log</li>
+    </ul>
+    <div class="note"><strong>Fixed Part Number:</strong> A custom iProperty named <code>Part Number</code> locks the file's Part Number; its labels are then left unchanged.</div>
+    <div class="warn"><strong>Watch out:</strong> Parts made of <code>~Machining</code> and files that are read-only are skipped. Release <kbd>Shift</kbd> before the run finishes, or the follow-up Part Label Geo also processes every part.</div>
+  </section>
+
+  <section class="card cmd" id="cmd-auto-constrain" data-env="assembly">
+    <h2>Auto Constrain</h2>
+    <p class="tip">Flush-constrains origin planes between two components, or to the assembly origin.</p>
+    <p class="where">Assembly: Assemble tab</p>
+    <ol>
+      <li>Click <strong>Auto Constrain</strong></li>
+      <li>Choose <strong>Constrain to</strong>: <em>Another occurrence</em> or <em>Assembly origin</em></li>
+      <li>Choose <strong>Constrain as</strong>:
+        <ul>
+          <li><strong>Fully Constrained:</strong> YZ, XZ and XY</li>
+          <li><strong>Vertical Stack:</strong> YZ and XY (free to slide in Y)</li>
+          <li><strong>HorizontalStack:</strong> XZ and XY (free to slide in X)</li>
+          <li><strong>Single Plane:</strong> one origin plane you choose</li>
         </ul>
+      </li>
+      <li>Click <strong>Pick Occurrences</strong> and pick Occurrence 1, then Occurrence 2 (or one occurrence for the assembly origin)</li>
+      <li>Choose <strong>Again, Same Option</strong>, <strong>Change Option</strong>, or <strong>Done</strong>; <kbd>Esc</kbd> during a pick ends the command</li>
+    </ol>
+    <h3>Special pairs</h3>
+    <p>These pairs use named planes instead of origin planes, and two of them also add sizing code to the assembly's iLogic.</p>
+    <table>
+      <tr><th>Pair</th><th>Planes used</th><th>iLogic added</th></tr>
+      <tr><td>Cabinet (CAB) + Shelf (SHF)</td><td>Cabinet: <code>CL-Width</code>, <code>Bore_hole_CL_A</code>, <code>Carcass_Int_Depth_Plane</code></td><td>Shelf sizing block in rule <code>INSERTS</code></td></tr>
+      <tr><td>Plinth (PLN) + Toe (TOE)</td><td>Plinth: <code>YZ Plane</code>, <code>XZ Plane</code>, <code>FrontPlane</code></td><td>Toe sizing block in rule <code>CABINETS</code></td></tr>
+      <tr><td>Drawer + Drawer (DWA)</td><td><code>Right Side of Opening</code>, <code>Bottom of Opening</code>, <code>Rear of Face Frame</code></td><td>None</td></tr>
+      <tr><td>Rollout + Rollout (ROA)</td><td><code>Right Face</code>, <code>BOT-Bay</code>, <code>Rear Face Frame</code></td><td>None</td></tr>
+    </table>
+    <p>Constraints are named <code>AutoFlush_1</code>, <code>AutoFlush_2</code>, and so on.</p>
+    <div class="warn"><strong>Watch out:</strong> "Constraints were added" appears even when a constraint failed. Confirm the result in the browser.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item1">RouterCIM Helper</h4>
-        <p>&emsp;- Tool Tip: "Helps to process and check RouterCIM features for compatability. [In Drawing is used to automate edgebanding notes.]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-add-cabinets" data-env="assembly">
+    <h2>Add Cabinets</h2>
+    <p class="tip">Creates cabinet boxes for each face frame opening and joints them in place.</p>
+    <p class="where">Assembly: Assemble tab, Add Cabinets drop-down</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>The face frame part (Part ID FF or FFR) is a top-level component of the assembly</li>
+      <li>The face frame has a work surface for each opening whose body is named <code>CAB-01</code>, <code>CAB-02</code>, and so on, plus <code>CB_##_W</code> / <code>CB_##_H</code> parameters from <a href="#cmd-cabinet-openings">Cabinet Openings</a></li>
+      <li>The master cabinet location is set by the <code>CabinetPartLocation</code> line in <code>GWiLogicUtilitiesDirectories.txt</code> in the add-in folder</li>
+    </ul>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Click <strong>Add Cabinets</strong></li>
+      <li>For each opening without a cabinet, choose <strong>B (Base)</strong>, <strong>U (Upper)</strong> or <strong>T (Tall)</strong> and click <strong>Create Cabinet</strong>; click <strong>Stop</strong> to skip the rest</li>
+      <li>New cabinet files are saved in the face frame folder, added to the assembly, labeled with Part Labels, and jointed to their openings</li>
+    </ol>
+    <p>Each cabinet's joint is named <code>&lt;Part Number&gt;_Joint</code>, and a sizing block is added to the assembly's <code>CABINETS</code> iLogic rule.</p>
+    <div class="warn"><strong>Watch out:</strong> The run stops if the number of cabinets does not match the number of face frame openings. An existing cabinet file with the same name is reused, not replaced.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item2">Part Descriptions</h4>
-        <p>&emsp;- Tool Tip: "Create or Retrieve Part Descriptions. [In Parts, hold control to create bounding box solids | In Parts, hold Alt to only edit the part description iProperty]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-add-plinths" data-env="assembly">
+    <h2>Add Plinths</h2>
+    <p class="tip">Creates plinths for selected cabinets and joints them in place.</p>
+    <p class="where">Assembly: Assemble tab, Add Cabinets drop-down</p>
+    <ol>
+      <li>Click <strong>Add Plinths</strong>, enter <strong>Plinth boxes needed</strong>, and click <strong>Pick Cabinets</strong></li>
+      <li>Pick that many cabinets at <em>Select a Cabinet Part</em></li>
+      <li>Plinth files are created next to each cabinet (CAB in the name becomes PLN) and added to the assembly</li>
+      <li>For each plinth, choose the anchor side: <strong>Left Side</strong> or <strong>Right Side</strong></li>
+    </ol>
+    <p>The plinth is jointed to the cabinet's <code>For_Plinth</code> surface, and a block is added to the <code>CABINETS</code> rule.</p>
+    <div class="warn"><strong>Watch out:</strong> The added block sets <code>CabInteriorAFF = 5</code> as a placeholder; update it to the face frame's actual value. If a picked cabinet is not recognized, run <a href="#cmd-part-labels">Part Labels</a> when prompted. Pick the full count rather than pressing Esc part way.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item3">Dimension Info</h4>
-        <p>&emsp;- Tool Tip: "Displays the geometry a dimension is associated with."</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-add-struts" data-env="assembly">
+    <h2>Add Struts</h2>
+    <p class="tip">Creates strut sets for selected cabinets and joints them in place.</p>
+    <p class="where">Assembly: Assemble tab, Add Cabinets drop-down</p>
+    <p>Works exactly like <a href="#cmd-add-plinths">Add Plinths</a>: enter <strong>Strut collections needed</strong>, pick the cabinets, then choose an anchor side for each. Struts joint to the cabinet's <code>For_Struts</code> surface.</p>
+    <div class="warn"><strong>Watch out:</strong> The <code>CABINETS</code> block sets <code>StrutHeight = 20</code> as a placeholder; update it. <code>AddStraps</code> is 1 (use 0 for no straps).</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item4">Auto Constrain</h4>
-        <p>&emsp;- Tool Tip: "Constrain Origin Planes between components or main assembly"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-multi-parameter" data-env="assembly">
+    <h2>Multi-Parameter</h2>
+    <p class="tip">Sets one parameter to the same value in several components at once.</p>
+    <p class="where">Assembly: Assemble tab</p>
+    <ol>
+      <li>Select one or more components (components inside sub-assemblies are allowed)</li>
+      <li>Click <strong>Multi-Parameter</strong></li>
+      <li>Choose the <strong>Parameter</strong>; only renamed and user parameters shared by every selected component, with the same units, are listed</li>
+      <li>Enter the new value; the field matches the parameter (True/False, a list, or an expression)</li>
+      <li>Click <strong>Apply</strong> to set it and make another change, or <strong>Apply and Close</strong></li>
+    </ol>
+    <p>Changes go to each component's active model state. Expressions may use the component's own parameters.</p>
+  </section>
 
-        <p></p>
-        <h4 id="a-item5">Multi-Parameter</h4>
-        <p>&emsp;- Tool Tip: "Select and set a matching parameter in multiple components"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-replace-with-derived" data-env="assembly">
+    <h2>Replace With Derived</h2>
+    <p class="tip">Replaces a component with a new part derived from one of its view representations.</p>
+    <p class="where">Assembly: Assemble tab slide-out</p>
+    <h3>Before you start</h3>
+    <p>The part needs at least one design view representation other than Primary.</p>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Click <strong>Replace With Derived</strong> and pick the part at <em>Select Part Occurrence</em></li>
+      <li>Choose the <strong>View representation</strong>; check <strong>Replace all instances</strong> to replace every copy</li>
+      <li>Click <strong>Place Derived Part</strong>; a new part <code>&lt;source&gt;_&lt;ViewRep&gt;.ipt</code> is saved next to the source and placed in the same position</li>
+      <li>Choose <strong>Another View Rep</strong> (same component), <strong>New Occurrence</strong>, or <strong>Done</strong></li>
+    </ol>
+    <p>The new part keeps an associative link to the view representation, and Derived Part Match copies its names, material and labels.</p>
+    <div class="warn"><strong>Watch out:</strong> <strong>New Occurrence</strong>, <strong>Done</strong>, and <kbd>Esc</kbd> on that last prompt all delete the original component.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item6">Part Labels</h4>
-        <p>&emsp;- Tool Tip: "Sets standard part label iProperties for components. [This will also run the ""Part Label Geo"" command after it finishes]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-link-modelstates" data-env="assembly">
+    <h2>Link ModelStates</h2>
+    <p class="tip">Sets each top-level component to the model state matching the assembly's model state.</p>
+    <p class="where">Assembly: Assemble tab slide-out</p>
+    <p>Click the button; no prompts appear. For each assembly model state, every top-level component is switched to a model state of the same name. The command creates that model state in the component when it is missing.</p>
+    <div class="warn"><strong>Watch out:</strong> Component files are modified and need to be saved and checked in. Sub-assembly contents are not processed. The assembly is left on its last model state.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item7">Part Label Geo</h4>
-        <p>&emsp;- Tool Tip: "Creates Part Label Geometry [Hold shift to add label geometry to all parts]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-validate-ilogic" data-env="assembly">
+    <h2>Validate iLogic</h2>
+    <p class="tip">Finds top-level components that no assembly iLogic rule drives.</p>
+    <p class="where">Assembly: Assemble tab slide-out (also runs after Part Labels)</p>
+    <ol>
+      <li>Click <strong>Validate iLogic</strong></li>
+      <li>"All components have iLogic" means every component is referenced</li>
+      <li>Otherwise, the missing components are isolated in the view representation <strong>Components missing iLogic</strong> and listed in a message</li>
+    </ol>
+    <p>A component counts as covered when an active assembly rule names it in quotes on a line that sets a value or runs a rule, such as <code>Parameter("CAB-A1:1", "x") = …</code>. Lines that only read a value do not count.</p>
+    <p>Open the <strong>Components missing iLogic</strong> view representation later to review the list again.</p>
+  </section>
 
-        <p></p>
-        <h4 id="a-item8">Add Cabinets</h4>
-        <p>&emsp;- Tool Tip: "Adds Cabinets to assembly and constrains to Face Frame Surfaces"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-inspect-ilogic" data-env="assembly">
+    <h2>Inspect iLogic</h2>
+    <p class="tip">Lists the iLogic lines that reference a component.</p>
+    <p class="where">Assembly: Assemble tab slide-out</p>
+    <ol>
+      <li>Click <strong>Inspect iLogic</strong> and pick a component</li>
+      <li>A message lists each active assembly rule that mentions it, with the matching lines</li>
+      <li>Pick another component, or press <kbd>Esc</kbd> to finish</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Pick top-level components; rules refer to top-level names.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item9">Add Plinths</h4>
-        <p>&emsp;- Tool Tip: "Adds Plinths to assembly and constrains to Cabinet Surfaces"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-find-component" data-env="assembly">
+    <h2>Find Component</h2>
+    <p class="tip">Finds a component, or the part it was derived from, in another assembly.</p>
+    <p class="where">Assembly: Assemble tab slide-out</p>
+    <ol>
+      <li>Click <strong>Find Component</strong> and open the assembly to search</li>
+      <li>Back in the original assembly, pick a component</li>
+      <li>The search assembly opens a new view representation showing only the matches, zoomed to fit</li>
+      <li>Choose <strong>Keep Searching</strong> to pick another component, or <strong>Stop</strong></li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Each find adds a view representation to the search assembly. Delete them when finished.</div>
+  </section>
 
-        <p></p>
-        <h4 id="a-item10">Add Struts</h4>
-        <p>&emsp;- Tool Tip: "Adds Struts to assembly and constrains to Cabinet Surfaces"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-assembly-rightclick" data-env="assembly">
+    <h2>Right-click commands</h2>
+    <p class="tip">Commands added to the assembly right-click menu for a matching selection.</p>
+    <h3>Set Part(s) Material</h3>
+    <p>Select part components, right-click, and choose <strong>Set Part(s) Material</strong>. Pick a material from the active library and click <strong>Apply</strong>. The material is changed in the part files, so every instance of those parts changes.</p>
+    <h3>Rebuild Component(s)</h3>
+    <p>Select components, right-click, and choose <strong>Rebuild Component(s)</strong>. Each part and sub-assembly is rebuilt from the bottom up, then the active assembly is rebuilt.</p>
+    <h3>Make Bodies Transparent</h3>
+    <p>Select solid bodies (not components), right-click, and choose <strong>Make Bodies Transparent</strong>. An assembly-level transparent appearance is applied; part files are not changed.</p>
+  </section>
 
-        <p></p>
-        <h4 id="a-item11">Replace With Derived</h4>
-        <p>&emsp;- Tool Tip: "Creates a derived part from a selected component and deletes original"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-bundler" data-env="assembly">
+    <h2>Bundler Launcher</h2>
+    <p class="tip">Groups assembly content into shipping bundles, one sub-assembly per shipment item.</p>
+    <p class="where">Assembly: Assemble tab slide-out</p>
 
-        <p></p>
-        <h4 id="a-item12">Link ModelStates</h4>
-        <p>&emsp;- Tool Tip: "Links component ModelStates to main assembly ModelStates"</p>
-        <p>&emsp;- More Details to come</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>Save the base assembly; open the base assembly itself, not a bundle</li>
+      <li>Run <a href="#cmd-part-labels">Part Labels</a> so components and bundles are named correctly</li>
+      <li>Be connected to Vault; files are checked out automatically as you edit</li>
+    </ul>
 
-        <p></p>
-        <h4 id="a-item13">Play Turntable</h4>
-        <p>&emsp;- Tool Tip: "Spins Camera around an axis like a turntable"</p>
-        <p>&emsp;- More Details to come</p>
+    <h3>Opening the panel</h3>
+    <p>Click <strong>Bundler Launcher</strong>. The add-in creates or opens <code>Bundles\&lt;base&gt;_Bundles.iam</code> beside the base assembly, switches the base assembly to the view <strong>GW un-bundled components view</strong>, updates all bundles, and opens the panel. Components already bundled are hidden, so <strong>what remains on screen still needs to be bundled</strong>.</p>
 
-        <p></p>
-        <h4 id="a-item14">Validate iLogic</h4>
-        <p>&emsp;- Tool Tip: "Parses all active iLogic Rules in current assembly to find any component that is missing logic."</p>
-        <p>&emsp;- More Details to come</p>
+    <h3>Bundle Type</h3>
+    <ul>
+      <li><strong>Full Part:</strong> bundle the whole component</li>
+      <li><strong>Individual Solids:</strong> bundle selected solid bodies of a multi-body part (the component is isolated for picking, and a derived split part is created); library parts and sub-assemblies are always bundled whole</li>
+    </ul>
 
-    </div>
+    <h3>Create and fill a bundle</h3>
+    <ol>
+      <li>Set the <strong>Bundle Type</strong></li>
+      <li>Click <strong>New Bundle</strong> and pick a component (and its solids, for Individual Solids)</li>
+      <li>Choose the <strong>Wall Designation</strong> (NORTH, EAST, SOUTH, WEST WALL, ISLAND, or a custom entry); Cancel keeps "TBD Wall"</li>
+      <li>Click <strong>Add To Bundle</strong> and pick more components; the Bundle Type can change between picks</li>
+      <li>Click <strong>Finish Selection</strong> or press <kbd>Esc</kbd> when done</li>
+    </ol>
 
-    <div id="Drawing Evironment" class="tabcontent">
-        <h3>Drawing Evironment Utilities</h3>
+    <h3>Panel buttons</h3>
+    <table>
+      <tr><th>Button</th><th>What it does</th></tr>
+      <tr><td>Update Bundles</td><td>Rebuilds bundle tracking from the bundle files, moves bundled items to match model changes, and refreshes labels, names, sizes and BOMs</td></tr>
+      <tr><td>Finish Selection</td><td>Ends the current pick loop</td></tr>
+      <tr><td>Switch Active Bundle</td><td>Choose the bundle to work on from a list (hover to highlight) or by picking it in the model</td></tr>
+      <tr><td>New Bundle</td><td>Starts a bundle from a picked component</td></tr>
+      <tr><td>Delete Bundle</td><td>Deletes a picked bundle and returns its contents to the un-bundled view, <strong>with no confirmation</strong></td></tr>
+      <tr><td>Add To Bundle</td><td>Adds picked components to the active bundle</td></tr>
+      <tr><td>Remove From Bundle</td><td>Removes picked members; an emptied bundle is deleted</td></tr>
+      <tr><td>Split Bundled Item</td><td>Keeps only the picked solids of a member in this bundle; the rest return to the un-bundled view</td></tr>
+      <tr><td>Move To Another Bundle</td><td>Moves picked members to a bundle you choose</td></tr>
+      <tr><td>Set Primary Component</td><td>Chooses the member whose Part Label names the bundle</td></tr>
+    </table>
 
-        <ul class="local-listings inline-block text-center w-full mb-6">
-            <li>
-                <a href="#d-item1">
-                    <span class="title">RouterCIM Helper</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item2">
-                    <span class="title">Part Descriptions</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item3">
-                    <span class="title">Automated Views</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item4">
-                    <span class="title">Align Views</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item5">
-                    <span class="title">Add Part Labels</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item6">
-                    <span class="title">Link Section Views</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item7">
-                    <span class="title">Update Model Reference</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item8">
-                    <span class="title">Issue Drawing</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item9">
-                    <span class="title">Update Part Labels</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item10">
-                    <span class="title">Toggle Sheet Prints</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item11">
-                    <span class="title">Match Info</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item12">
-                    <span class="title">Create Symbol</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item13">
-                    <span class="title">HAU Cutlist Format</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item14">
-                    <span class="title">Inspection Dimensions</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item15">
-                    <span class="title">Create Solid Leaders</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item16">
-                    <span class="title">Update Solid Leaders</span>
-                </a>
-            </li>
-            <li>
-                <a href="#d-item17">
-                    <span class="title">Update Static Symbols</span>
-                </a>
-            </li>
+    <h3>What each bundle gets</h3>
+    <ul>
+      <li>A file <code>Bundles\&lt;base&gt;_bundle-###.iam</code>, grounded at its model position</li>
+      <li><strong>Part Label</strong> = "&lt;Wall Designation&gt; &lt;Primary Component Label&gt;", for example <em>NORTH WALL CAB-A1</em></li>
+      <li><strong>Description</strong> = overall size, height first, for example <em>34-1/2" x 96" x 24"</em></li>
+      <li>A structured BOM showing Item, Thumbnail, Part Label and Description</li>
+    </ul>
+
+    <h3>Shipment Item Guidelines</h3>
+    <ol>
+      <li>Items called out as loose are separate shipment items, unless attached to another item</li>
+      <li>Doors and drawers that can ship as part of their cabinet are included with it</li>
+      <li>Doors hung on loose stiles ship separately from their cabinet</li>
+      <li>Shelves ship separately from their cabinet; all shelves of one size in the same cabinet are one shipment item</li>
+      <li>Loose face frame pieces are separate shipment items, named for their cabinet</li>
+      <li>Panels attached to a cabinet are included with that cabinet</li>
+      <li>Loose face frame stiles or rails attached to a panel are included with that panel</li>
+      <li>Each wall panel is a separate shipment item</li>
+      <li>Each loose profiled cabinet base is a separate shipment item</li>
+      <li>All loose S4S toe boards are one shipment item</li>
+      <li>Crown, base molding and SRT are one shipment item per profile</li>
+      <li>G&amp;W countertops are separate shipment items</li>
+      <li>Each passage door is a separate shipment item</li>
+      <li>Passage jambs ship as one set of legs and head per door</li>
+    </ol>
+
+    <h3>Closing</h3>
+    <p>Close the panel to restore your original view, save and close the main bundle assembly, and clean up unused bundle files. Only files that have never been added to Vault are offered for deletion. Check the bundle files in to Vault afterward.</p>
+    <div class="note"><strong>Tips:</strong> After clicking a panel button, click once in Inventor before picking. A "Missing Part Labels" warning lists items to fix with Part Labels before the next Update Bundles. If the base assembly was closed without saving, run Update Bundles to recover.</div>
+  </section>
+
+  <!-- ===================== DRAWING ===================== -->
+
+  <section class="card cmd" id="cmd-issue-drawing" data-env="drawing">
+    <h2>Issue Drawing</h2>
+    <p class="tip">Updates the drawing, exports a PDF, and saves.</p>
+    <p class="where">Drawing: Place Views and Annotate tabs (first button)</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>Set sheets to exclude with <a href="#cmd-toggle-sheet-prints">Toggle Sheet Prints</a></li>
+      <li>Update the custom iProperty <code>3D_Viewer_Link</code>; it becomes the QR code on the cover sheet</li>
+      <li>Close the existing PDF if it is open</li>
+    </ul>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Click <strong>Issue Drawing</strong> and answer <strong>Yes</strong> to "Is the 3D Viewer link up to date?"</li>
+      <li>A progress window runs ten steps:
+        <ol>
+          <li>Add the 3D Viewer QR code (sheet 1, and sheet 2 when it is named "ISO VIEW"); set the issue date to today</li>
+          <li>Enforce parts list properties and check part materials</li>
+          <li>Remove static (manually overridden) parts list values</li>
+          <li>Update and rebuild model references</li>
+          <li>Check for orphaned annotations</li>
+          <li>Update title blocks and view labels</li>
+          <li>Link section views</li>
+          <li>Update part labels</li>
+          <li>Export the PDF</li>
+          <li>Save the drawing</li>
+        </ol>
+      </li>
+    </ol>
+    <p>The PDF is saved next to the drawing with the same name, replacing any earlier copy. Sheets excluded from printing are left out.</p>
+    <h3>Stopping a run</h3>
+    <p>Click <strong>Stop</strong> and confirm. The run ends after the current step: no PDF is exported and the drawing is not saved. Changes already made stay open in the drawing, and the next run applies them again. Stop is unavailable once the PDF export begins.</p>
+    <div class="warn"><strong>Watch out:</strong> Step 3 clears manual overrides in parts lists and data-linked tables. If Design Doctor reports errors in step 5, the run ends without a PDF; resolve them and run again. If the PDF is open, a new one is not exported, but the drawing is still saved.</div>
+  </section>
+
+  <section class="card cmd" id="cmd-automated-views" data-env="drawing">
+    <h2>Automated Views</h2>
+    <p class="tip">Places a view of every part from a chosen source.</p>
+    <p class="where">Drawing: Place Views tab</p>
+    <ol>
+      <li>Save the drawing, then click <strong>Automated Views</strong></li>
+      <li>Choose <strong>Create views from</strong>:
+        <ul>
+          <li><strong>From a FOR_CNC assembly</strong> (default): opens <code>&lt;first 10 characters of drawing name&gt;_FOR_CNC.iam</code> in the drawing folder</li>
+          <li><strong>From file directory:</strong> parts in the drawing folder and its <code>Parts</code> subfolder whose Part ID matches the one you enter</li>
+          <li><strong>From open Part Documents</strong> / <strong>From open Assembly Documents</strong></li>
+          <li><strong>From Main Assembly:</strong> opens <code>&lt;drawing name&gt;.iam</code></li>
         </ul>
+      </li>
+      <li>For directory and open-document sources, choose the <strong>View type</strong> (ISO, ISO 2 [Top-Left], Front, Back, Top, Bottom, Left, Right)</li>
+      <li>Click <strong>Create Views</strong></li>
+    </ol>
+    <p>Views are placed at 1/8 scale in a row <strong>below the sheet</strong>; drag them onto the sheet. If the FOR_CNC or main assembly is not found, enter its file name when prompted.</p>
+    <p class="where">Hold <kbd>Shift</kbd> while clicking to close each open source document after its view is created (open-document sources only).</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item1">RouterCIM Helper</h4>
-        <p>&emsp;- Tool Tip: "Helps to process and check RouterCIM features for compatability. [In Drawing is used to automate edgebanding notes.]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-add-part-labels" data-env="drawing">
+    <h2>Add Part Labels</h2>
+    <p class="tip">Adds part label symbols to a view.</p>
+    <p class="where">Drawing: Place Views and Annotate tabs, Part Labels drop-down</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>Run <a href="#cmd-part-labels">Part Labels</a> in the assembly so parts have <code>Line 1</code>, <code>Line 2</code>, and the <code>Part_Label_0</code> work point</li>
+      <li>The drawing needs the sketched symbols <strong>Label - Cabinet</strong>, <strong>Label - Panel</strong> and <strong>Label - Misc Parts</strong></li>
+    </ul>
+    <h3>How to run it</h3>
+    <ol>
+      <li>Click <strong>Add Part Labels</strong></li>
+      <li>Choose <strong>Parts to label</strong>:
+        <ul>
+          <li><strong>Key Plan:</strong> cabinets and panels</li>
+          <li><strong>Elevations:</strong> most parts, excluding face frames, shelves, drawer parts, build-ups, plinths and ZZZ</li>
+          <li><strong>Plan Sections:</strong> cabinets, panels and shelves</li>
+          <li><strong>Vertical Sections:</strong> cabinets and panels</li>
+          <li><strong>Part Breakouts:</strong> every part</li>
+          <li><strong>Custom:</strong> one Part ID you enter</li>
+        </ul>
+      </li>
+      <li>Check <strong>Include hidden parts</strong> when needed (useful for cabinets in elevations and rollouts behind doors)</li>
+      <li>Click <strong>Pick View</strong> and select the view</li>
+      <li>Choose <strong>Another View, Same Options</strong>, <strong>Change Options</strong>, or <strong>Done</strong></li>
+    </ol>
+    <p>Cabinets get Label - Cabinet, panels get Label - Panel, and all other parts get Label - Misc Parts. Parts already labeled in the view are skipped.</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item2">Part Descriptions</h4>
-        <p>&emsp;- Tool Tip: "Create or Retrieve Part Descriptions. [In Parts, hold control to create bounding box solids | In Parts, hold Alt to only edit the part description iProperty]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-update-part-labels" data-env="drawing">
+    <h2>Update Part Labels</h2>
+    <p class="tip">Refreshes every part label and flags labels that lost their attachment.</p>
+    <p class="where">Drawing: Place Views and Annotate tabs, Part Labels drop-down (also runs in Issue Drawing)</p>
+    <p>Click the button; no prompts appear. On every sheet included in printing, attached labels are refreshed from the part's <code>Line 1</code> and <code>Line 2</code>. <strong>Unattached labels change to a dashed line</strong>; reattach or delete them. The count of unattached labels per sheet is written to the iLogic log.</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item3">Automated Views</h4>
-        <p>&emsp;- Tool Tip: "Creates views of part files by several options [All_Cabinet_ISO]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-link-section-views" data-env="drawing">
+    <h2>Link Section Views</h2>
+    <p class="tip">Fills elevation callouts with the sheet number of their section view.</p>
+    <p class="where">Drawing: Place Views tab (also runs in Issue Drawing)</p>
+    <p>Click the button; no prompts appear. Each section view is tagged with its sheet number, then every <strong>Label - Elevation</strong> symbol whose leader sits on a section line gets that number in its SHEET field. Sheets excluded from printing are skipped.</p>
+    <div class="note"><strong>Note:</strong> Attach the elevation label's leader to the model edge that lines up exactly with the section line. Unmatched labels are listed in the iLogic log.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item4">Align Views</h4>
-        <p>&emsp;- Tool Tip: "Align two views by selecting a line in each"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-update-static-symbols" data-env="drawing">
+    <h2>Update Static Symbols</h2>
+    <p class="tip">Updates the static title blocks and view labels on each sheet.</p>
+    <p class="where">Drawing: Annotate tab slide-out (also runs in Issue Drawing)</p>
+    <h3>Before you start</h3>
+    <ul>
+      <li>Fill in the drawing's <strong>Stock Number</strong> iProperty; the command does nothing when it is blank</li>
+      <li>Sheets use the <strong>GW-24x36 - ST</strong> title block or a "- DYN" title block</li>
+      <li>View labels are <strong>Label - View - v2.1</strong> or <strong>Label - View - v2.1 (DYN)</strong></li>
+    </ul>
+    <p>Click the button. Sheet numbers in static title blocks are updated to start with the Stock Number, each view label's SCALE is set from its view (1:1 shows as FULL), and static view labels get their SHEET number.</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item5">Add Part Labels</h4>
-        <p>&emsp;- Tool Tip: "Adds Part Labels to view [Part Label Geometry must exist first]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-update-model-reference" data-env="drawing">
+    <h2>Update Model Reference</h2>
+    <p class="tip">Pushes drawing iProperties to the assembly and updates every reference.</p>
+    <p class="where">Drawing: Place Views tab slide-out</p>
+    <ol>
+      <li>Part Number, Stock Number, Description, Project, Designer and Engineer are copied from the drawing to its assembly when they differ</li>
+      <li>Each out-of-date referenced document is updated, then the drawing</li>
+    </ol>
+    <h3>Modifier keys (hold while clicking)</h3>
+    <ul>
+      <li><kbd>Shift</kbd>: save the drawing afterward</li>
+      <li><kbd>Ctrl</kbd>: also run Rebuild All on references that need an update</li>
+    </ul>
+  </section>
 
-        <p></p>
-        <h4 id="d-item6">Link Section Views</h4>
-        <p>&emsp;- Tool Tip: "Creates links and updates section callouts for the sheet that the view exists on"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-toggle-sheet-prints" data-env="drawing">
+    <h2>Toggle Sheet Prints</h2>
+    <p class="tip">Chooses which sheets are excluded from printing and PDF export.</p>
+    <p class="where">Drawing: Place Views tab slide-out</p>
+    <ol>
+      <li>Click <strong>Toggle Sheet Prints</strong>; the list opens with currently excluded sheets checked</li>
+      <li>Check every sheet to exclude and uncheck sheets to include</li>
+      <li>Click <strong>Apply</strong>, or <strong>Cancel</strong> to leave everything unchanged</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Issue Drawing, Update Part Labels, Link Section Views and Update Static Symbols all skip excluded sheets.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item7">Update Model Reference</h4>
-        <p>&emsp;- Tool Tip: "Updates all referenced documents [run with shift held to save after updates | run with Crtl held to rebuild all after update, before save]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-align-views" data-env="drawing">
+    <h2>Align Views</h2>
+    <p class="tip">Lines up two views by a matching edge in each.</p>
+    <p class="where">Drawing: Place Views tab slide-out</p>
+    <ol>
+      <li>Pick a line in the view that stays put (<em>Select line to SET alignment</em>)</li>
+      <li>Pick a parallel line in the view to move (<em>Select line to MOVE for alignment</em>)</li>
+      <li>The second view moves until the lines are in line; answer <strong>Yes</strong> to align another pair</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Use horizontal or vertical lines from two different views for reliable results.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item8">Issue Drawing</h4>
-        <p>&emsp;- Tool Tip: "Performs updates and exports drawing to work folder"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-inspection-dimensions" data-env="drawing">
+    <h2>Inspection Dimensions</h2>
+    <p class="tip">Marks bold dimensions as inspection dimensions for VIF status.</p>
+    <p class="where">Drawing: Annotate tab</p>
+    <ol>
+      <li>Set each dimension that needs field verification to the <strong>GW Linear_BOLD</strong> dimension style</li>
+      <li>Click <strong>Inspection Dimensions</strong>; bold dimensions on the active sheet get the rounded inspection border</li>
+      <li>If other dimensions are already inspection dimensions, answer <strong>Yes</strong> to unmark them</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Only the active sheet is processed. Answering No repeats the question for each remaining dimension.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item9">Update Part Labels</h4>
-        <p>&emsp;- Tool Tip: "Updates Part Labels in a drawing [linetype will change to dashed for unattached part labels]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-solid-leaders" data-env="drawing">
+    <h2>Create / Update Solid Leaders</h2>
+    <p class="tip">Balloons each solid body with its name, and keeps those balloons current.</p>
+    <p class="where">Drawing: Annotate tab, Solid Leaders drop-down</p>
+    <h3>Before you start</h3>
+    <p>The drawing needs the balloon styles <strong>Balloon(SOLID BODIES)</strong> and <strong>Balloon(SURFACE BODIES)</strong>.</p>
+    <h3>Create Solid Leaders</h3>
+    <ol>
+      <li>Pick a view at <em>Select a View to Add Balloons</em></li>
+      <li>For a part view, every visible solid body and work surface is ballooned</li>
+      <li>For an assembly view, pick an edge of the part to balloon; repeat for more parts</li>
+      <li>Answer the repeat prompt to continue with another view</li>
+    </ol>
+    <h3>Update Solid Leaders</h3>
+    <p>Click the button to refresh solid-body balloons on the active sheet with the current body name. Balloons that lost their attachment read "Not Attached".</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item10">Toggle Sheet Prints</h4>
-        <p>&emsp;- Tool Tip: "Toggles selected sheets to print by default [run with shift held for toggling to not print]"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-hau-cutlist" data-env="drawing">
+    <h2>HAU Cutlist Format</h2>
+    <p class="tip">Formats HAU Exporter cut list tables.</p>
+    <p class="where">Drawing: Annotate tab slide-out</p>
+    <ol>
+      <li>Insert the <code>~Cut_List__&lt;part&gt;.csv</code> file from <a href="#cmd-hau-exporter">HAU Exporter</a> as a custom table</li>
+      <li>Click <strong>HAU Cutlist Format</strong></li>
+    </ol>
+    <p>Each CSV table on the active sheet gets the <strong>CUTLIST_TABLE_01</strong> style, extra columns removed, a title from the file name, and sorting by thickness, then final width and length.</p>
+    <div class="note"><strong>Note:</strong> If the table style is missing, add CUTLIST_TABLE_01 in the Styles Manager and run again.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item11">Match Info</h4>
-        <p>&emsp;- Tool Tip: "Copies informations from one symbol to another"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-match-info" data-env="drawing">
+    <h2>Match Info</h2>
+    <p class="tip">Copies prompted text from one sketched symbol to another.</p>
+    <p class="where">Drawing: Annotate tab slide-out</p>
+    <ol>
+      <li>Pick the symbol to change (<em>Select Target Symbol</em>)</li>
+      <li>Pick the symbol to copy from (<em>Select Source Symbol</em>)</li>
+      <li>Answer <strong>Yes</strong> to match another pair</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Both symbols must use the same symbol definition.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item12">Create Symbol</h4>
-        <p>&emsp;- Tool Tip: "Select a Sketch to create a Sketch Symbol"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-create-symbol" data-env="drawing">
+    <h2>Create Symbol</h2>
+    <p class="tip">Turns a drawing sketch into a sketched symbol definition.</p>
+    <p class="where">Drawing: Annotate tab slide-out</p>
+    <ol>
+      <li>Click <strong>Create Symbol</strong> and pick a sketch</li>
+      <li>Enter a unique symbol name and click <strong>Create Symbol</strong></li>
+    </ol>
+    <p>The new definition appears under Sketched Symbols in the drawing resources. The original sketch remains, and no symbol is placed on the sheet.</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item13">HAU Cutlist Format</h4>
-        <p>&emsp;- Tool Tip: "Formats Cutlists for Beaded Face Frames"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-innergy-lookup" data-env="drawing">
+    <h2>Innergy Hardware Lookup</h2>
+    <p class="tip">Looks up hardware in Innergy and builds a hardware schedule table.</p>
+    <p class="where">Drawing: Annotate tab slide-out (internet connection required)</p>
+    <ol>
+      <li>Click <strong>Innergy Hardware Lookup</strong> and wait for "items loaded"</li>
+      <li>Type in <strong>Search</strong> to filter by name, SKU, description or manufacturer</li>
+      <li>Check each item to include; checks stay as you change the search</li>
+      <li>Click <strong>Create Hardware Table</strong></li>
+    </ol>
+    <p>A <strong>Hardware Schedule</strong> table (Name, Manufacturer, Model, Description, Innergy SKU, Qty) is placed on the active sheet. Move it into position and replace the <code>##</code> quantities.</p>
+    <div class="note"><strong>Note:</strong> "0 items loaded" usually means Innergy was unreachable. Check the connection and try again.</div>
+  </section>
 
-        <p></p>
-        <h4 id="d-item14">Inspection Dimensions</h4>
-        <p>&emsp;- Tool Tip: "Sets Inspection Dimension for VIF Status"</p>
-        <p>&emsp;- More Details to come</p>
+  <section class="card cmd" id="cmd-rebuild-model" data-env="drawing">
+    <h2>Rebuild Model</h2>
+    <p class="tip">Rebuilds the model behind a drawing view.</p>
+    <p class="where">Drawing: right-click a single view</p>
+    <p>Select one drawing view, right-click, and choose <strong>Rebuild Model</strong>. The view's part or assembly is rebuilt, then the drawing is updated.</p>
+  </section>
 
-        <p></p>
-        <h4 id="d-item15">Create Solid Leaders</h4>
-        <p>&emsp;- Tool Tip: "Adds baloon leaders to a drawing view for each solidbody of a single part"</p>
-        <p>&emsp;- More Details to come</p>
+  </div>
 
-        <p></p>
-        <h4 id="d-item16">Update Solid Leaders</h4>
-        <p>&emsp;- Tool Tip: "Updates existing ballons with the current solidbody name"</p>
-        <p>&emsp;- More Details to come</p>
+</div>
 
-        <p></p>
-        <h4 id="d-item17">Update Static Symbols</h4>
-        <p>&emsp;- Tool Tip: "Updates the Static TitleBlocks and Static View Labels on each sheet"</p>
-        <p>&emsp;- More Details to come</p>
+<button type="button" class="top" id="toTop" aria-label="Back to top">&#8593; Back to top</button>
 
-    </div>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tablinks');
+  var startPanel = document.getElementById('start');
+  var cmdPanel = document.getElementById('commands');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cmd'));
+  var search = document.getElementById('search');
+  var index = document.getElementById('index');
+  var count = document.getElementById('count');
+  var currentEnv = 'start';
 
-    <a href="#upper">Back to top</a>
+  function render() {
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    index.innerHTML = '';
+    cards.forEach(function (c) {
+      var envOk = (' ' + c.getAttribute('data-env') + ' ').indexOf(' ' + currentEnv + ' ') !== -1;
+      var textOk = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      var visible = envOk && textOk;
+      c.classList.toggle('hidden', !visible);
+      if (visible) {
+        shown++;
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + c.id;
+        a.textContent = c.querySelector('h2').textContent;
+        li.appendChild(a);
+        index.appendChild(li);
+      }
+    });
+    count.textContent = shown + (shown === 1 ? ' command' : ' commands');
+  }
 
-    <div class="BottomWhiteSpace" style="position: absolute; width: 1px; height: 90%;"></div>
+  function addEnvBadges() {
+    var names = { part: 'Part', assembly: 'Assembly', drawing: 'Drawing' };
+    cards.forEach(function (c) {
+      var div = document.createElement('div');
+      div.className = 'envs';
+      c.getAttribute('data-env').split(' ').forEach(function (e) {
+        var s = document.createElement('span');
+        s.className = 'env';
+        s.textContent = names[e] || e;
+        div.appendChild(s);
+      });
+      c.querySelector('h2').insertAdjacentElement('afterend', div);
+    });
+  }
 
-    <script>
-        let darkMode = !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        console.log('dark mode ? :', darkMode);
-    </script>
-    <script>
-        function openEnvironmentType(evt, evironmentName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].className = tablinks[i].className.replace(" active", "");
-            }
-            document.getElementById(evironmentName).style.display = "block";
-            evt.currentTarget.className += " active";
-        }
-    </script>
+  function openTab(env) {
+    currentEnv = env;
+    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-tab') === env); });
+    startPanel.classList.toggle('active', env === 'start');
+    cmdPanel.classList.toggle('active', env !== 'start');
+    if (env !== 'start') render();
+    try { sessionStorage.setItem('gwHelpTab', env); } catch (e) {}
+  }
 
+  // Links to a command card switch to a tab that shows it
+  function followHash() {
+    var id = location.hash.slice(1);
+    var target = id && document.getElementById(id);
+    if (!target || !target.classList.contains('cmd')) return;
+    var envs = target.getAttribute('data-env').split(' ');
+    if (envs.indexOf(currentEnv) === -1) {
+      search.value = '';
+      openTab(envs[0]);
+    }
+    target.classList.remove('hidden');
+    target.scrollIntoView();
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { openTab(t.getAttribute('data-tab')); });
+  });
+  search.addEventListener('input', render);
+
+  var toTop = document.getElementById('toTop');
+  function updateTopButton() { toTop.classList.toggle('show', window.scrollY > 300); }
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+  window.addEventListener('scroll', updateTopButton);
+  updateTopButton();
+  window.addEventListener('hashchange', followHash);
+
+  addEnvBadges();
+  var saved = null;
+  try { saved = sessionStorage.getItem('gwHelpTab'); } catch (e) {}
+  openTab(saved || 'start');
+  followHash();
+})();
+</script>
 </body>
-</html> 
+</html>
