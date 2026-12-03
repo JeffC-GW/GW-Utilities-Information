@@ -192,7 +192,7 @@ th { background: var(--accent-soft); }
       <tr><th>Environment</th><th>Ribbon tab</th><th>Commands</th></tr>
       <tr><td>Part</td><td>Model</td><td>RouterCIM Helper, Part Descriptions, HAU Exporter, Round Dimensions, Rename Bodies, Better Make Components. Slide-out: Derived Part Match, Normalize Planes, Play Turntable, Part Label Geo</td></tr>
       <tr><td>Part</td><td>Sketch</td><td>Cabinet Openings, Dimension Info</td></tr>
-      <tr><td>Assembly</td><td>Assemble</td><td>RouterCIM Helper, Part Descriptions, Auto Constrain, Part Labels / Part Label Geo (drop-down), Add Cabinets / Plinths / Struts (drop-down), Multi-Parameter. Slide-out: Replace With Derived, Link ModelStates, Play Turntable, Validate iLogic, Inspect iLogic, Find Component, Bundler Launcher</td></tr>
+      <tr><td>Assembly</td><td>Assemble</td><td>RouterCIM Helper, Part Descriptions, Auto Constrain, Part Labels / Part Label Geo (drop-down), Add Cabinets / Plinths / Struts (drop-down), Multi-Parameter. Slide-out: Replace With Derived, Link ModelStates, Play Turntable, Validate iLogic, Inspect iLogic, Find Component, Bundler Launcher, Rename Components</td></tr>
       <tr><td>Assembly</td><td>Sketch</td><td>Dimension Info</td></tr>
       <tr><td>Assembly</td><td>Right-click menu</td><td>Set Part(s) Material, Rebuild Component(s), Make Bodies Transparent (shown only for a matching selection)</td></tr>
       <tr><td>Drawing</td><td>Place Views</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Automated Views, Link Section Views, Add / Update Part Labels (drop-down). Slide-out: Align Views, Update Model Reference, Toggle Sheet Prints</td></tr>
@@ -554,7 +554,7 @@ th { background: var(--accent-soft); }
       <li>Optional: select components to limit the run; with nothing selected, every part and sub-assembly is processed</li>
       <li>Click <strong>Part Labels</strong></li>
       <li>For any file whose part type is not recognized, choose the suggested Part Number, keep the current one, or enter a custom one</li>
-      <li>When it succeeds, <a href="#cmd-part-label-geo">Part Label Geo</a> and <a href="#cmd-validate-ilogic">Validate iLogic</a> run automatically</li>
+      <li>When it succeeds, <a href="#cmd-part-label-geo">Part Label Geo</a>, <a href="#cmd-validate-ilogic">Validate iLogic</a>, and then <a href="#cmd-rename-components">Rename Components</a> run automatically</li>
     </ol>
     <h3>File naming it expects</h3>
     <p>The first 10 characters of the file name (the job prefix) are removed, and the rest becomes the Part Number. Characters 8–9 are the SD Number; the text after <code>-&lt;SD&gt;-</code> is the Sequence Number; the leading letters are the Part ID. File names shorter than 13 characters are skipped.</p>
@@ -705,6 +705,28 @@ th { background: var(--accent-soft); }
     <p>Open the <strong>Components missing iLogic</strong> view representation later to review the list again.</p>
   </section>
 
+  <section class="card cmd" id="cmd-rename-components" data-env="assembly">
+    <h2>Rename Components</h2>
+    <p class="tip">Renames components to their Part Label and updates the assembly's iLogic rules to match.</p>
+    <p class="where">Assembly: Assemble tab slide-out (also runs at the end of Part Labels)</p>
+    <ol>
+      <li>Optional: select top-level components to limit the run; with nothing selected, every top-level component is checked</li>
+      <li>Click <strong>Rename Components</strong></li>
+      <li>A summary lists each rename (old name → new name), the iLogic rules that were updated, and anything that was skipped</li>
+    </ol>
+    <h3>How names are chosen</h3>
+    <ul>
+      <li>A Part Label used by one component becomes its name as-is, such as <code>CAB-01-3</code></li>
+      <li>A Part Label used by several components gets an instance number, such as <code>CAB-01-3:1</code> and <code>CAB-01-3:2</code>; components already numbered this way keep their numbers</li>
+      <li>If only one component is left with a Part Label, its <code>:n</code> is dropped on the next run</li>
+      <li>Components are skipped when the Part Label is incomplete: <code>Line 1</code> is empty or <code>Line 2</code> is <code>-</code></li>
+    </ul>
+    <h3>iLogic updates</h3>
+    <p>In this assembly's own rules, every old name written in quotes, such as <code>"CAB-01-3:1"</code>, is changed to the new name. Because the quotes are included, <code>"CAB-01-1"</code> never changes <code>"CAB-01-10"</code>. Rules in sub-assemblies and external rules are not changed.</p>
+    <div class="warn"><strong>Watch out:</strong> A name built up in code, such as <code>"CAB-" &amp; seq</code>, is not changed. The summary lists any rule where an old name still appears so you can check it by hand.</div>
+    <div class="note"><strong>Note:</strong> The renames and rule edits are one step in the Undo list. When run from Part Labels, renaming is a separate Undo step from the labels themselves.</div>
+  </section>
+
   <section class="card cmd" id="cmd-inspect-ilogic" data-env="assembly">
     <h2>Inspect iLogic</h2>
     <p class="tip">Lists the iLogic lines that reference a component.</p>
@@ -784,7 +806,22 @@ th { background: var(--accent-soft); }
       <tr><td>Split Bundled Item</td><td>Keeps only the picked solids of a member in this bundle; the rest return to the un-bundled view</td></tr>
       <tr><td>Move To Another Bundle</td><td>Moves picked members to a bundle you choose</td></tr>
       <tr><td>Set Primary Component</td><td>Chooses the member whose Part Label names the bundle</td></tr>
+      <tr><td>Create Innergy Shipment Items</td><td>Creates an Innergy shipment item for each checked bundle on a work order you choose (see below)</td></tr>
     </table>
+
+    <h3>Create Innergy Shipment Items</h3>
+    <ol>
+      <li>Click <strong>Create Innergy Shipment Items</strong> in the Innergy section; Update Bundles runs first so every Part Label is current</li>
+      <li>Choose the <strong>project</strong>, then the <strong>work order</strong>; type in Search to narrow the list. The last project and work order used are selected first</li>
+      <li>Review the bundle list; hover a row to highlight that bundle in the model. New bundles start checked</li>
+      <li>Click <strong>Create Items</strong> and confirm; a summary lists what was created</li>
+    </ol>
+    <ul>
+      <li><strong>Name</strong> = the bundle's Part Label; <strong>Description</strong> = its component Part Labels, comma separated, with repeats as "Label (x3)"; <strong>Size</strong> = height, width and depth in inches</li>
+      <li>Each created item's ID is stored on its bundle. Bundles already uploaded to the chosen work order are greyed out and can't be checked, because Innergy does not allow shipment items to be edited or deleted through the API</li>
+      <li>Flagged for review, unchecked: a name already on the work order, a recorded ID the work order no longer shows, or an upload to a different work order. Flagged but still checked: TBD Wall, No Part Label, or a component without a Part Label</li>
+      <li>The custom iProperty <code>Innergy Shipment Item ID</code> shows the stored ID for troubleshooting; editing it changes nothing, and Update Bundles sets it back</li>
+    </ul>
 
     <h3>What each bundle gets</h3>
     <ul>
