@@ -190,15 +190,17 @@ th { background: var(--accent-soft); }
     <p>Every command sits in a ribbon panel named <strong>GW Utilities</strong>. Less-used commands are in the panel's slide-out (the arrow under the panel name).</p>
     <table>
       <tr><th>Environment</th><th>Ribbon tab</th><th>Commands</th></tr>
-      <tr><td>Part</td><td>Model</td><td>RouterCIM Helper, Part Descriptions, HAU Exporter, Round Dimensions, Rename Bodies, Better Make Components. Slide-out: Derived Part Match, Normalize Planes, Play Turntable, Part Label Geo</td></tr>
+      <tr><td>Part</td><td>Model</td><td>RouterCIM Helper, Part Descriptions, HAU Exporter, Round Dimensions, Rename Bodies, Better Make Components. Slide-out: Derived Part Match, Normalize Planes, Play Turntable, Part Label Geo, Share View Link, Extend Shared Views</td></tr>
       <tr><td>Part</td><td>Sketch</td><td>Cabinet Openings, Dimension Info</td></tr>
-      <tr><td>Assembly</td><td>Assemble</td><td>RouterCIM Helper, Part Descriptions, Auto Constrain, Part Labels / Part Label Geo (drop-down), Add Cabinets / Plinths / Struts (drop-down), Multi-Parameter. Slide-out: Replace With Derived, Link ModelStates, Play Turntable, Validate iLogic, Inspect iLogic, Find Component, Bundler Launcher, Rename Components</td></tr>
+      <tr><td>Part</td><td>Right-click the Blocks folder</td><td>Sort Blocks</td></tr>
+      <tr><td>Assembly</td><td>Assemble</td><td>RouterCIM Helper, Part Descriptions, Auto Constrain, Part Labels / Part Label Geo (drop-down), Add Cabinets / Plinths / Struts (drop-down), Multi-Parameter. Slide-out: Replace With Derived, Link ModelStates, Play Turntable, Validate iLogic, Inspect iLogic, Find Component, Bundler Launcher, Rename Components, Share View Link, Extend Shared Views</td></tr>
       <tr><td>Assembly</td><td>Sketch</td><td>Dimension Info</td></tr>
       <tr><td>Assembly</td><td>Right-click menu</td><td>Set Part(s) Material, Rebuild Component(s), Make Bodies Transparent (shown only for a matching selection)</td></tr>
-      <tr><td>Drawing</td><td>Place Views</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Automated Views, Link Section Views, Add / Update Part Labels (drop-down). Slide-out: Align Views, Update Model Reference, Toggle Sheet Prints</td></tr>
+      <tr><td>Drawing</td><td>Place Views</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Automated Views, Link Section Views, Add / Update Part Labels (drop-down). Slide-out: Align Views, Update Model Reference, Toggle Sheet Prints, Extend Shared Views</td></tr>
       <tr><td>Drawing</td><td>Annotate</td><td>Issue Drawing, RouterCIM Helper, Part Descriptions, Inspection Dimensions, Add / Update Part Labels, Create / Update Solid Leaders. Slide-out: HAU Cutlist Format, Update Static Symbols, Match Info, Create Symbol, Innergy Hardware Lookup</td></tr>
       <tr><td>Drawing</td><td>Right-click a view</td><td>Rebuild Model</td></tr>
       <tr><td>All / no document</td><td>Add-Ins (Tools with no document open)</td><td>About, Utility Details (this page)</td></tr>
+      <tr><td>No document</td><td>Tools</td><td>Extend Shared Views</td></tr>
     </table>
   </div>
 
@@ -432,6 +434,37 @@ th { background: var(--accent-soft); }
     <div class="note"><strong>Note:</strong> Actual speed depends on graphics performance, and the spin runs to completion once started.</div>
   </section>
 
+  <section class="card cmd" id="cmd-share-view-link" data-env="part assembly">
+    <h2>Share View Link</h2>
+    <p class="tip">Creates an Autodesk Shared View of the active document and copies its link to the clipboard.</p>
+    <p class="where">Part: Model tab slide-out · Assembly: Assemble tab slide-out</p>
+    <ol>
+      <li>Save the document; a document that has never been saved can't be shared</li>
+      <li>Click <strong>Share View Link</strong></li>
+      <li>Inventor's <strong>Create a Shared View</strong> dialog opens and is submitted for you with the document name; <em>Hide Component Names</em> and <em>Hide Part Properties</em> are always cleared first</li>
+      <li>When the upload finishes, the link is copied to the clipboard, ready to paste into an email or message</li>
+    </ol>
+    <p>The add-in also remembers each link for its document until Inventor closes, so other GW Utilities commands can reuse the newest one.</p>
+    <ul>
+      <li><strong>Hold <kbd>Shift</kbd> while clicking:</strong> the dialog stays open, with both Hide options cleared, so you can change the name or tick <em>Hide Component Names</em> / <em>Hide Part Properties</em>; press <strong>Share</strong> yourself and the link is still copied and remembered</li>
+    </ul>
+    <div class="warn"><strong>Watch out:</strong> Each run uploads a new Shared View to your Autodesk account, visible to anyone with the link. Manage or delete Shared Views from Inventor's Shared Views panel.</div>
+    <div class="note"><strong>Note:</strong> Inventor has no programming interface for Shared Views, so this command presses the buttons in Inventor's own dialog for you. If an Inventor update changes that dialog, the command stops with a message naming the control it couldn't find; use Inventor's <strong>Share View</strong> button in the meantime.</div>
+  </section>
+
+  <section class="card cmd" id="cmd-extend-shared-views" data-env="part assembly drawing">
+    <h2>Extend Shared Views</h2>
+    <p class="tip">Extends a batch of your active Shared Views so their links stay alive.</p>
+    <p class="where">Part: Model tab slide-out · Assembly: Assemble tab slide-out · Drawing: Place Views tab slide-out · No document open: Tools tab</p>
+    <ol>
+      <li>Click <strong>Extend Shared Views</strong>; Inventor's Shared Views panel opens if it isn't already</li>
+      <li>A checklist shows every active Shared View in your Autodesk account by name, with its created date and days left, newest first; drag the window's edge or maximize it to see long names</li>
+      <li>Check the views to extend and click <strong>Extend</strong></li>
+      <li>A summary lists each view's expiry before and after</li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Extending keeps the same link, so links already sent keep working. No new Shared Views are created. Expired views aren't listed.</div>
+    <div class="note"><strong>Note:</strong> Like <a href="#cmd-share-view-link">Share View Link</a>, this command presses the buttons in Inventor's Shared Views panel for you. If an Inventor update changes the panel, the summary says which step failed; use <strong>Extend</strong> in the panel's menu in the meantime.</div>
+  </section>
   <!-- ===================== PART ===================== -->
 
   <section class="card cmd" id="cmd-cabinet-openings" data-env="part">
@@ -541,6 +574,14 @@ th { background: var(--accent-soft); }
     <p class="where">Part: Model tab slide-out</p>
     <p>Click the button; no prompts appear. Every user work plane parallel to an origin plane whose normal points the opposite way is flipped to face Right (YZ), Top (XZ) or Front (XY). Angled planes are unchanged.</p>
     <div class="note"><strong>Note:</strong> The cabinet plane <code>Rear_Face_of_Back</code> is intentionally never flipped.</div>
+  </section>
+
+  <section class="card cmd" id="cmd-sort-blocks" data-env="part">
+    <h2>Sort Blocks</h2>
+    <p class="tip">Sorts the sketch blocks in a part's Blocks folder by name.</p>
+    <p class="where">Part: right-click the Blocks folder in the model browser</p>
+    <p>Right-click <strong>Blocks</strong> and choose <strong>Sort Blocks</strong>. Blocks are sorted A to Z without regard to case, and numbers sort by value, so <code>C2</code> comes before <code>C10</code>. Folders inside Blocks stay where they are, and the blocks inside each folder are sorted within it. The whole sort is one step on the Undo list.</p>
+    <div class="note"><strong>Note:</strong> Only the browser order changes. Block names, sketches and features are untouched.</div>
   </section>
 
   <!-- ===================== ASSEMBLY ===================== -->
